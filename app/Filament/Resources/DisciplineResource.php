@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
 use App\Filament\Resources\DisciplineResource\Pages\CreateDiscipline;
 use App\Filament\Resources\DisciplineResource\Pages\EditDiscipline;
 use App\Filament\Resources\DisciplineResource\Pages\ListDisciplines;
@@ -9,11 +11,9 @@ use App\Models\Discipline;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Pages\PageRegistration;
 use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Columns\ColorColumn;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -26,7 +26,7 @@ class DisciplineResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static ?string $navigationIcon = 'fas-book-open';
+    protected static string | \BackedEnum | null $navigationIcon = 'fas-book-open';
 
     public static function getModelLabel(): string
     {
@@ -75,9 +75,9 @@ class DisciplineResource extends Resource
         ];
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema(self::schema());
+        return $schema->components(self::schema());
     }
 
     public static function table(Table $table): Table
@@ -89,11 +89,11 @@ class DisciplineResource extends Resource
                     ->searchable()
                     ->sortable(),
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->bulkActions([
+            ->toolbarActions([
 
             ]);
     }
